@@ -164,6 +164,13 @@ public class Examen {
         return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[fila].length;
     }
 
+    private static boolean hayChinchetaEn(int[][] posicionesChinchetas, int numeroChinchetas, int fila, int columna) {
+        boolean hayChincheta = false;
+        for (int chincheta = 0; chincheta < numeroChinchetas && !hayChincheta; chincheta++) {
+            hayChincheta = posicionesChinchetas[chincheta][FILA] == fila && posicionesChinchetas[chincheta][COLUMNA] == columna;
+        }
+        return hayChincheta;
+    }
     
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
