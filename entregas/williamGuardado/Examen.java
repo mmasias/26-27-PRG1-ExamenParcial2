@@ -135,6 +135,11 @@ public class Examen {
         return totalChinchetas;
     }
 
+    private state void irAChincheta(int[] posicionCursor, int[] posicionesChinchetas ) {
+        int nuevaFila = posicionesChinchetas[FILA];
+        int nuevaColumna = posicionesChinchetas[COLUMNA];
+    }
+
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
