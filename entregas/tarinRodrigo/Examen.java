@@ -37,6 +37,9 @@ public class Examen {
             estaEditando = !orden.equalsIgnoreCase("q");
         } while (estaEditando);
 
+        limpiarPantalla();
+        imprimirCodigoMapa(mapa);
+
         scanner.close();
     }
 
@@ -62,7 +65,6 @@ public class Examen {
     private static void imprimirInstrucciones(int materialSeleccionado) {
         System.out.println("Material: " + MATERIALES[materialSeleccionado]);
         System.out.println("WASD mover - 0-" + (MATERIALES.length - 1) + " material - E poner - Q salir");
-        System.out.print("Acción: ");
     }
 
     private static int elegirMaterial(int materialActual, String orden) {
@@ -103,6 +105,27 @@ public class Examen {
 
     private static boolean estaDentroDelMapa(int[][] mapa, int fila, int columna) {
         return fila >= 0 && fila < mapa.length && columna >= 0 && columna < mapa[fila].length;
+    }
+
+    private static void imprimirCodigoMapa(int[][] mapa) {
+        System.out.println("int[][] mapa = {");
+
+        for (int fila = 0; fila < mapa.length; fila++) {
+            System.out.print("    {");
+            for (int columna = 0; columna < mapa[fila].length; columna++) {
+                System.out.print(mapa[fila][columna]);
+                if (columna < mapa[fila].length - 1) {
+                    System.out.print(", ");
+                }
+            }
+            System.out.print("}");
+            if (fila < mapa.length - 1) {
+                System.out.print(",");
+            }
+            System.out.println();
+        }
+
+        System.out.println("};");
     }
 
     static void limpiarPantalla() {
