@@ -10,22 +10,26 @@ public class Examen {
     static final int NUMERO_COLUMNAS = 30;
     static final int FILA_INICIAL = 7;
     static final int COLUMNA_INICIAL = 15;
+    static final int MATERIAL_INICIAL = 0;
 
     static final int FILA = 0;
     static final int COLUMNA = 1;
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
         int[][] mapa = new int[NUMERO_FILAS][NUMERO_COLUMNAS];
         int[] posicionCursor = {FILA_INICIAL, COLUMNA_INICIAL};
+        int materialSeleccionado = MATERIAL_INICIAL;
         boolean estaEditando = true;
 
         do {
             limpiarPantalla();
             imprimirMapa(mapa, posicionCursor);
-            imprimirInstrucciones();
+            imprimirInstrucciones(materialSeleccionado);
 
             String orden = scanner.nextLine();
+            materialSeleccionado = elegirMaterial(materialSeleccionado, orden);
             moverCursor(mapa, posicionCursor, orden);
 
             estaEditando = !orden.equalsIgnoreCase("q");
@@ -53,9 +57,20 @@ public class Examen {
         System.out.println(borde);
     }
 
-    private static void imprimirInstrucciones() {
+    private static void imprimirInstrucciones(int materialSeleccionado) {
+        System.out.println("Material: " + MATERIALES[materialSeleccionado]);
         System.out.println("WASD mover - 0-3 material - E poner - Q salir");
         System.out.print("Acción: ");
+    }
+
+    private static int elegirMaterial(int materialActual, String orden) {
+        int nuevoMaterial = materialActual;
+        for (int indice = 0; indice <= MATERIALES.length; indice++) {
+            if (orden.equals(String.valueOf(indice))) {
+                nuevoMaterial = indice;
+            }
+        }
+        return nuevoMaterial;
     }
 
     private static void moverCursor(int[][] mapa, int[] posicionCursor, String orden) {
