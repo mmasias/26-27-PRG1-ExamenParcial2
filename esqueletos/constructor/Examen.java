@@ -2,7 +2,6 @@ import java.util.Scanner;
 
 public class Examen {
     public static void main(String[] args) {
-
         String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
         String[] materiales = { "suelo", "pared", "agua", "árbol" };
         int[] contadormaterial= {0, 0, 0, 0};
@@ -66,4 +65,5 @@ public class Examen {
         }
         System.out.print("Suelos: " + materiales[1] + " Paredes: " + materiales[2] + " Aguas: " + materiales[3] + " Arboles: " + materiales[4]);
     
+    }
 }
