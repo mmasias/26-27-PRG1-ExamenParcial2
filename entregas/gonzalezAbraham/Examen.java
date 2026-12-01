@@ -9,13 +9,23 @@ public class Examen {
 
         int filas = 15;
         int columnas = 30;
-
-        int filaCursor = 7;
-        int columnaCursor = 15;
+        int[] cursor = { 7, 15 };
+        Scanner entrada = new Scanner(System.in);
+        String orden = "";
 
         char[][] mapa = new char[filas][columnas];
         inicializarMapa(mapa, caracteres[0]);
-        mostrarMapa(mapa, caracteres, mosaicos, filaCursor, columnaCursor);
+
+        while (!orden.equals("q")) {
+            mostrarMapa(mapa, caracteres, mosaicos, cursor[0], cursor[1]);
+            System.out.println("Mover: w/a/s/d | Salir: q");
+            orden = entrada.nextLine();
+            if (orden.length() > 0) {
+                moverCursor(orden.charAt(0), cursor, filas, columnas);
+            }
+        }
+
+        entrada.close();
     }
 
     /** Recibe mapa y suelo; llena todas las casillas con ese carácter. */
@@ -49,6 +59,19 @@ public class Examen {
                 }
             }
             System.out.println();
+        }
+    }
+
+    /** Recibe tecla, cursor y límites; mueve una casilla sin salir del mapa. */
+    static void moverCursor(char tecla, int[] cursor, int filas, int columnas) {
+        if (tecla == 'w' && cursor[0] > 0) {
+            cursor[0]--;
+        } else if (tecla == 's' && cursor[0] < filas - 1) {
+            cursor[0]++;
+        } else if (tecla == 'a' && cursor[1] > 0) {
+            cursor[1]--;
+        } else if (tecla == 'd' && cursor[1] < columnas - 1) {
+            cursor[1]++;
         }
     }
 
