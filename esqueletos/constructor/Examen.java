@@ -11,7 +11,12 @@ public class Examen {
 
         int filaCursor = 7;
         int columnaCursor = 15;
-
+        boolean EstaModificando = true;
+        do{
+            DibujarMundo();
+            MoverCursor();
+        }while(EstaModificando);
+        DibujarMundo();
     }
 
     static void limpiarPantalla() {
@@ -22,6 +27,6 @@ public class Examen {
 
     }
     static void DibujarMundo(){
-        
+
     }
 }
