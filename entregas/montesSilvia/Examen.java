@@ -190,7 +190,25 @@ public class Examen {
 
         return new int[] {filaCampesino, columnaCampesino};
     }
-    
+    static int capturarGallina(int[][] gallinas,
+                               int filaCampesino,
+                               int columnaCampesino) {
+
+        for (int i = 0; i < gallinas.length; i++) {
+
+            if (gallinas[i][0] == filaCampesino &&
+                gallinas[i][1] == columnaCampesino) {
+
+                
+                gallinas[i][0] = -1;
+                gallinas[i][1] = -1;
+
+                return 1;
+            }
+        }
+
+        return 0;
+    }
 
 
 
