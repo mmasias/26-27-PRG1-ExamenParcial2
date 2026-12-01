@@ -51,6 +51,14 @@ public class Examen {
                 abandonada = true;
 
             } else {
+                 int[] posicion = moverCampesino(
+                    mundo, filaCampesino,
+                    columnaCampesino, tecla
+                );
+
+                filaCampesino = posicion[0];
+                columnaCampesino = posicion[1];
+
 
 
 
