@@ -10,6 +10,7 @@ public class Examen {
         int filas = 15;
         int columnas = 30;
         int[] cursor = { 7, 15 };
+        int materialSeleccionado = 0;
         Scanner entrada = new Scanner(System.in);
         String orden = "";
 
@@ -18,10 +19,22 @@ public class Examen {
 
         while (!orden.equals("q")) {
             mostrarMapa(mapa, caracteres, mosaicos, cursor[0], cursor[1]);
-            System.out.println("Mover: w/a/s/d | Salir: q");
+            System.out.println("Material: " + materiales[materialSeleccionado]);
+            System.out.println("Mover: w/a/s/d | Material: 1-4 | Salir: q");
             orden = entrada.nextLine();
             if (orden.length() > 0) {
-                moverCursor(orden.charAt(0), cursor, filas, columnas);
+                char tecla = orden.charAt(0);
+                if (tecla == '1') {
+                    materialSeleccionado = 0;
+                } else if (tecla == '2') {
+                    materialSeleccionado = 1;
+                } else if (tecla == '3') {
+                    materialSeleccionado = 2;
+                } else if (tecla == '4') {
+                    materialSeleccionado = 3;
+                } else {
+                    moverCursor(tecla, cursor, filas, columnas);
+                }
             }
         }
 
