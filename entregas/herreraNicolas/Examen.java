@@ -54,7 +54,7 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
-        Scanner entrada = new Scanner(System.in);
+        Scanner movimiento = new Scanner(System.in);
 
         // Creando el bucle principal del juego e inicilizando la variable de control
 
@@ -64,8 +64,10 @@ public class Examen {
 
             limpiarPantalla();
             mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista);
-            System.out.print("Mover con WASD (Q para salir): ");
-            String tecla = entrada.nextLine().toUpperCase();
+            System.out.println();
+            System.out.println("Posicion: (" + filaCursor + ", " + columnaCursor + ")");
+            System.out.println("WASD mover · P chincheta · N siguiente · Q salir");
+            String tecla = movimiento.nextLine().toUpperCase();
 
             if (tecla.equals("Q")) {
                 estaJugando = false;
@@ -77,14 +79,17 @@ public class Examen {
             
         }
 
-        entrada.close();
+        movimiento.close();
     }
 
     // Mostrar el mundo en la consola
 
     public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
-        for (int fila = 0; fila < mundo.length; fila++) {
-            for (int columna = 0; columna < mundo[fila].length; columna++) {
+        int filaInicio = filaCursor - altoVista / 2;
+        int columnaInicio = columnaCursor - anchoVista / 2;
+
+        for (int fila = filaInicio; fila < filaInicio + altoVista; fila++) {
+            for (int columna = columnaInicio; columna < columnaInicio + anchoVista; columna++) {
                 if (fila == filaCursor && columna == columnaCursor) {
                     System.out.print("[X]");
                 } else {
@@ -97,7 +102,7 @@ public class Examen {
         }
     }
 
-    // Mover el cursor en el mundo
+    // Mover el cursor en el mundo según la tecla presionada
 
     static int[] movimientoCursor(int[][] mundo, String tecla, int filaCursor, int columnaCursor) {
         int nuevaFila = filaCursor;
@@ -113,7 +118,7 @@ public class Examen {
             nuevaColumna++;
         }
 
-        if (verificacionMovimiento(mundo, nuevaFila, nuevaColumna)) {
+        if (verificacionMovimiento(nuevaFila, nuevaColumna)) {
             filaCursor = nuevaFila;
             columnaCursor = nuevaColumna;
         }
@@ -121,21 +126,14 @@ public class Examen {
         return new int[] { filaCursor, columnaCursor };
     }
 
-    static boolean verificacionMovimiento(int[][] mundo, int fila, int columna) {
-        if (fila < 0 || fila >= mundo.length || columna < 0 || columna >= mundo[fila].length) {
-            return false;
-        }
+    // Verificar si el movimiento es válido dentro del mundo
 
-        if (mundo[fila][columna] == 0 || mundo[fila][columna] == 5) {
-            return true;
-        } else {
-            return false;
-        }
+    static boolean verificacionMovimiento(int fila, int columna) {
+        return (fila >= 5 && fila <= 34 && columna >= 5 && columna <= 74) ? true : false;
     }
 
     static void limpiarPantalla() {
-        for (int i = 0; i < 50; i++) {
-            System.out.println();
-        }
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 }
