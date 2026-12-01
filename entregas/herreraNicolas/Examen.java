@@ -54,23 +54,31 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
+        int[][] chinchetas = new int[5][2];
+        int contadorChinchetas = 0;
+
         Scanner movimiento = new Scanner(System.in);
 
         // Creando el bucle principal del juego e inicilizando la variable de control
 
-        boolean estaJugando = true;
+        boolean estaNavegando = true;
 
-        while (estaJugando) {
+        while (estaNavegando) {
 
             limpiarPantalla();
-            mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista);
+            mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista, chinchetas,
+                    contadorChinchetas);
             System.out.println();
             System.out.println("Posicion: (" + filaCursor + ", " + columnaCursor + ")");
+            System.out.println("Chinchetas: " + contadorChinchetas + "/5");
             System.out.println("WASD mover · P chincheta · N siguiente · Q salir");
             String tecla = movimiento.nextLine().toUpperCase();
 
             if (tecla.equals("Q")) {
-                estaJugando = false;
+                estaNavegando = false;
+            } else if (tecla.equals("P")) {
+                contadorChinchetas = agregarEliminarChinchetas(chinchetas, contadorChinchetas, filaCursor,
+                        columnaCursor);
             } else {
                 int[] nuevaPosicion = movimientoCursor(mundo, tecla, filaCursor, columnaCursor);
                 filaCursor = nuevaPosicion[0];
@@ -84,14 +92,24 @@ public class Examen {
 
     // Mostrar el mundo en la consola
 
-    public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
+    public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista,
+            int anchoVista, int[][] chinchetas, int contadorChinchetas) {
         int filaInicio = filaCursor - altoVista / 2;
         int columnaInicio = columnaCursor - anchoVista / 2;
 
         for (int fila = filaInicio; fila < filaInicio + altoVista; fila++) {
             for (int columna = columnaInicio; columna < columnaInicio + anchoVista; columna++) {
+                boolean hayChincheta = false;
+                for (int i = 0; i < contadorChinchetas; i++) {
+                    if (chinchetas[i][0] == fila && chinchetas[i][1] == columna) {
+                        hayChincheta = true;
+                    }
+                }
+
                 if (fila == filaCursor && columna == columnaCursor) {
                     System.out.print("[X]");
+                } else if (hayChincheta) {
+                    System.out.print(mosaicos[4]);
                 } else {
                     int valor = mundo[fila][columna];
                     String mosaico = mosaicos[valor];
@@ -131,6 +149,30 @@ public class Examen {
     static boolean verificacionMovimiento(int fila, int columna) {
         return (fila >= 5 && fila <= 34 && columna >= 5 && columna <= 74) ? true : false;
     }
+
+    // Metodo para agregar o eliminar chinchetas en el mundo
+
+    static int agregarEliminarChinchetas(int[][] chinchetas, int contadorChinchetas, int filaCursor, int columnaCursor) {
+        for (int fila = 0; fila < contadorChinchetas; fila++) {
+            if (chinchetas[fila][0] == filaCursor && chinchetas[fila][1] == columnaCursor) {
+                for (int columna = fila; columna < contadorChinchetas - 1; columna++) {
+                    chinchetas[columna][0] = chinchetas[columna + 1][0];
+                    chinchetas[columna][1] = chinchetas[columna  + 1][1];
+                }
+                return contadorChinchetas - 1;
+            }
+        }
+
+        if (contadorChinchetas < chinchetas.length) {
+            chinchetas[contadorChinchetas][0] = filaCursor;
+            chinchetas[contadorChinchetas][1] = columnaCursor;
+            return contadorChinchetas + 1;
+        }
+
+        return contadorChinchetas;
+    }
+
+    // Metodo para limpiar la pantalla de la consola
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
