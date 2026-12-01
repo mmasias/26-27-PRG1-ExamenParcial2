@@ -44,9 +44,6 @@ public class Examen {
     }
 
     private static void imprimirMapa(int[][] mapa, int[] posicionCursor) {
-        String borde = "-".repeat(NUMERO_COLUMNAS * MOSAICOS[0].length());
-        System.out.println(borde);
-
         for (int fila = 0; fila < mapa.length; fila++) {
             for (int columna = 0; columna < mapa[fila].length; columna++) {
                 boolean hayCursor = fila == posicionCursor[FILA] && columna == posicionCursor[COLUMNA];
@@ -59,7 +56,6 @@ public class Examen {
             System.out.println();
         }
 
-        System.out.println(borde);
     }
 
     private static void imprimirInstrucciones(int materialSeleccionado) {
