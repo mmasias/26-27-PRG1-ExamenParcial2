@@ -112,11 +112,14 @@ public class Examen {
                 break;
             }
             if (tecla.equals("p")) {
-                if (chinchetas < 5) {
-                    mundo[filaCursor][columnaCursor] = 6; 
-                    chinchetas++;
-                } else {
+                if (mundo[filaCursor][columnaCursor] == 6) {
+                    mundo[filaCursor][columnaCursor] = 0;
+                    chinchetas--;
+                } else if (chinchetas >= 5) {
                     System.out.println("No puedes colocar más de 5 chinchetas.");
+                } else {
+                    mundo[filaCursor][columnaCursor] = 6;
+                    chinchetas++;
                 }
             }
             if (tecla.equals("w")) {
