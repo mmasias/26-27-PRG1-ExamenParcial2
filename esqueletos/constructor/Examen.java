@@ -14,7 +14,7 @@ public class Examen {
         boolean EstaModificando = true;
         do{
             DibujarMundo();
-            MoverCursor();
+            MoverCursor(filaCursor,columnaCursor,filas,columnas);
         }while(EstaModificando);
         DibujarMundo();
     }
@@ -23,8 +23,24 @@ public class Examen {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
-    static void MoverCursor(){
-
+    static void MoverCursor(int filaCursor, int columnaCursor, int filas, int columnas){
+        Scanner sc = new Scanner(System.in);
+        boolean MoverCursor = true;
+        do{
+            System.out.println("Donde quieres mover el cursor : WASD - Para cambiar de material: E - Para dibujar el mundo: Q");
+            String MovimientoCursor = sc.nextLine();
+            if (MovimientoCursor.equalsIgnoreCase("w") && filaCursor + 1 < filas){
+                filaCursor++;
+            }else if(MovimientoCursor.equalsIgnoreCase("a") && columnaCursor - 1 < filas){
+                columnaCursor--;
+            }else if(MovimientoCursor.equalsIgnoreCase("s") && filaCursor - 1 < filas){
+                filaCursor--;
+            }else if(MovimientoCursor.equalsIgnoreCase("d") && columnaCursor + 1 < filas){
+                columnaCursor++;
+            }else if(MovimientoCursor.equalsIgnoreCase("e")){
+                MoverCursor = false;
+            }
+        }while(MoverCursor);
     }
     static void DibujarMundo(){
 
