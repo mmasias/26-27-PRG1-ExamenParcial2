@@ -122,6 +122,19 @@ public class Examen {
         return scanner.nextLine();
     }
 
+    private static int ponerChincheta(int[][] posicionesChinchetas, int numeroChinchetas, int[] posicionCursor) {
+        boolean hayEspacio = numeroChinchetas < posicionesChinchetas.length;
+        boolean yaHayChincheta = hayChinchetaEn(posicionesChinchetas, numeroChinchetas, posicionCursor[FILA], posicionCursor[COLUMNA]);
+        int totalChinchetas = numeroChinchetas;
+
+        if (hayEspacio && !yaHayChincheta) {
+            posicionesChinchetas[numeroChinchetas][FILA] = posicionCursor[FILA];
+            posicionesChinchetas[numeroChinchetas][COLUMNA] = posicionCursor[COLUMNA];
+            totalChinchetas++;
+        }
+        return totalChinchetas;
+    }
+
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
