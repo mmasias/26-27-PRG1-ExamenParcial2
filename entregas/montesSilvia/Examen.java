@@ -294,7 +294,17 @@ public class Examen {
 
         return false;
     }
+      static boolean dentroDelMundo(int[][] mundo,
+                                  int fila,
+                                  int columna) {
+
+        return fila >= 0 &&
+               fila < mundo.length &&
+               columna >= 0 &&
+               columna < mundo[fila].length;
+    }
     
+
 
 
 
