@@ -58,6 +58,9 @@ public class Examen {
 
                 filaCampesino = posicion[0];
                 columnaCampesino = posicion[1];
+                 capturadas += capturarGallina(
+                    gallinas, filaCampesino, columnaCampesino
+                );
 
 
 
