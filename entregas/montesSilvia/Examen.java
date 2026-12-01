@@ -61,6 +61,22 @@ public class Examen {
                  capturadas += capturarGallina(
                     gallinas, filaCampesino, columnaCampesino
                 );
+                turno++;
+            }
+        }
+        limpiarPantalla();
+
+        dibujarMundo(mundo, mosaicos, gallinas,
+                     filaCampesino, columnaCampesino);
+
+        mostrarEstado(turno, capturadas);
+
+        mostrarResultado(capturadas, turno);
+
+        teclado.close();
+    }
+    
+
 
 
 
