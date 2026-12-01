@@ -15,6 +15,7 @@ public class Examen {
 
         char[][] mapa = new char[filas][columnas];
         inicializarMapa(mapa, caracteres[0]);
+        mostrarMapa(mapa, caracteres, mosaicos, filaCursor, columnaCursor);
     }
 
     /** Recibe mapa y suelo; llena todas las casillas con ese carácter. */
@@ -23,6 +24,31 @@ public class Examen {
             for (int columna = 0; columna < mapa[fila].length; columna++) {
                 mapa[fila][columna] = suelo;
             }
+        }
+    }
+
+    /** Dibuja mapa con sus materiales y marca el cursor en fila y columna. */
+    static void mostrarMapa(char[][] mapa, char[] caracteres, String[] mosaicos,
+            int filaCursor, int columnaCursor) {
+        limpiarPantalla();
+        for (int fila = 0; fila < mapa.length; fila++) {
+            for (int columna = 0; columna < mapa[fila].length; columna++) {
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print(" @ ");
+                } else {
+                    int indice = 0;
+                    while (indice < caracteres.length
+                            && mapa[fila][columna] != caracteres[indice]) {
+                        indice++;
+                    }
+                    if (indice < mosaicos.length) {
+                        System.out.print(mosaicos[indice]);
+                    } else {
+                        System.out.print(" ? ");
+                    }
+                }
+            }
+            System.out.println();
         }
     }
 
