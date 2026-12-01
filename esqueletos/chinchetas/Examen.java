@@ -1,9 +1,35 @@
 import java.util.Scanner;
 
 public class Examen {
-    public static void main(String[] args) {
 
-        int[][] mundo = {
+    static final int FILAS = 40;
+    static final int COLUMNAS = 80;
+    static final int MAX_CHINCHETAS = 5;
+    static final int ALTO_VISTA = 11;
+    static final int ANCHO_VISTA = 11;
+
+    static int[][] mundo = new int[FILAS][COLUMNAS];
+
+    static String[] mosaicos = {
+        ".", "=", "^", "/\\", "[#]", "-"
+    };
+
+    static int filaCursor = 20;
+    static int columnaCursor = 40;
+
+    static int[] filasChinchetas = new int[MAX_CHINCHETAS];
+    static int[] columnasChinchetas = new int[MAX_CHINCHETAS];
+
+    static int numeroChinchetas = 0;
+    static int chinchetaActual = 0;
+
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+         inicializarMundo();
+
+
+        mundo = new int[][] {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 4, 4, 0, 5, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0 },
@@ -46,18 +72,189 @@ public class Examen {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         };
 
-        String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
+        String tecla = "";
 
-        int filaCursor = 20;
-        int columnaCursor = 40;
+        while (!tecla.equalsIgnoreCase("Q")) {
 
-        int altoVista = 11;
-        int anchoVista = 11;
+            limpiarPantalla();
+            dibujarVista();
+            mostrarEstado();
 
+            System.out.print("Tecla: ");
+            tecla = sc.nextLine();
+
+            if (tecla.equalsIgnoreCase("W")) {
+                moverCursor(-1, 0);
+            } else if (tecla.equalsIgnoreCase("S")) {
+                moverCursor(1, 0);
+            } else if (tecla.equalsIgnoreCase("A")) {
+                moverCursor(0, -1);
+            } else if (tecla.equalsIgnoreCase("D")) {
+                moverCursor(0, 1);
+            } else if (tecla.equalsIgnoreCase("P")) {
+                ponerQuitarChincheta();
+            } else if (tecla.equalsIgnoreCase("N")) {
+                siguienteChincheta();
+            }
+        }
+
+        sc.close();
+    }
+
+    static void inicializarMundo() {
+
+        for (int fila = 0; fila < FILAS; fila++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
+                mundo[fila][columna] = (int) (Math.random() * mosaicos.length);
+            }
+        }
     }
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    static void dibujarVista() {
+
+        int filaInicial = filaCursor - 5;
+        int columnaInicial = columnaCursor - 5;
+
+        for (int fila = filaInicial; fila < filaInicial + ALTO_VISTA; fila++) {
+
+            for (int columna = columnaInicial;
+                    columna < columnaInicial + ANCHO_VISTA;
+                    columna++) {
+
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("<>");
+                } else if (hayChincheta(fila, columna)) {
+                    System.out.print("(P)");
+                } else {
+                    System.out.print(mosaicos[mundo[fila][columna]]);
+                }
+
+                System.out.print(" ");
+            }
+
+            System.out.println();
+        }
+    }
+
+    static void mostrarEstado() {
+
+        System.out.println();
+
+        System.out.println(
+            "Posición (" + filaCursor + ", " + columnaCursor + ")" +
+            " | Chinchetas: " + numeroChinchetas + "/5" +
+            " | Fuera de la vista: " + contarFueraVista()
+        );
+    }
+
+    static void moverCursor(int movimientoFila, int movimientoColumna) {
+
+        int nuevaFila = filaCursor + movimientoFila;
+        int nuevaColumna = columnaCursor + movimientoColumna;
+
+        if (nuevaFila >= 5 && nuevaFila <= 34
+                && nuevaColumna >= 5 && nuevaColumna <= 74) {
+
+            filaCursor = nuevaFila;
+            columnaCursor = nuevaColumna;
+        }
+    }
+
+    static boolean hayChincheta(int fila, int columna) {
+
+        for (int i = 0; i < numeroChinchetas; i++) {
+
+            if (filasChinchetas[i] == fila
+                    && columnasChinchetas[i] == columna) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    static void ponerQuitarChincheta() {
+
+        int posicion = buscarChincheta(filaCursor, columnaCursor);
+
+        if (posicion != -1) {
+
+            for (int i = posicion; i < numeroChinchetas - 1; i++) {
+                filasChinchetas[i] = filasChinchetas[i + 1];
+                columnasChinchetas[i] = columnasChinchetas[i + 1];
+            }
+
+            numeroChinchetas--;
+
+            if (numeroChinchetas == 0) {
+                chinchetaActual = 0;
+            } else if (chinchetaActual >= numeroChinchetas) {
+                chinchetaActual = 0;
+            }
+
+        } else if (numeroChinchetas < MAX_CHINCHETAS) {
+
+            filasChinchetas[numeroChinchetas] = filaCursor;
+            columnasChinchetas[numeroChinchetas] = columnaCursor;
+
+            numeroChinchetas++;
+        }
+    }
+
+    static int buscarChincheta(int fila, int columna) {
+
+        for (int i = 0; i < numeroChinchetas; i++) {
+
+            if (filasChinchetas[i] == fila
+                    && columnasChinchetas[i] == columna) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    static void siguienteChincheta() {
+
+        if (numeroChinchetas > 0) {
+
+            chinchetaActual++;
+
+            if (chinchetaActual >= numeroChinchetas) {
+                chinchetaActual = 0;
+            }
+
+            filaCursor = filasChinchetas[chinchetaActual];
+            columnaCursor = columnasChinchetas[chinchetaActual];
+        }
+    }
+
+    static int contarFueraVista() {
+
+        int contador = 0;
+
+        int filaInicial = filaCursor - 5;
+        int filaFinal = filaCursor + 5;
+
+        int columnaInicial = columnaCursor - 5;
+        int columnaFinal = columnaCursor + 5;
+
+        for (int i = 0; i < numeroChinchetas; i++) {
+
+            if (filasChinchetas[i] < filaInicial
+                    || filasChinchetas[i] > filaFinal
+                    || columnasChinchetas[i] < columnaInicial
+                    || columnasChinchetas[i] > columnaFinal) {
+
+                contador++;
+            }
+        }
+
+        return contador;
     }
 }
