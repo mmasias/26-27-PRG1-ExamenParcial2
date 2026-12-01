@@ -102,6 +102,34 @@ public class Examen {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
+     static void dibujarMundo(int[][] mundo,
+                             String[] mosaicos,
+                             int[][] gallinas,
+                             int filaCampesino,
+                             int columnaCampesino) {
+
+        for (int i = 0; i < mundo.length; i++) {
+
+            for (int j = 0; j < mundo[i].length; j++) {
+
+                if (i == filaCampesino &&
+                    j == columnaCampesino) {
+
+                    System.out.print("_O_");
+
+                } else if (hayGallina(gallinas, i, j)) {
+
+                    System.out.print(" G ");
+
+                } else {
+
+                    System.out.print(mosaicos[mundo[i][j]]);
+                }
+            }
+
+            System.out.println();
+        }
+    }
 
 
 
