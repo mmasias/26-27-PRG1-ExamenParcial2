@@ -32,6 +32,8 @@ public class Examen {
                     materialSeleccionado = 2;
                 } else if (tecla == '4') {
                     materialSeleccionado = 3;
+                } else if (tecla == 'p') {
+                    colocarMaterial(mapa, cursor, caracteres[materialSeleccionado]);
                 } else {
                     moverCursor(tecla, cursor, filas, columnas);
                 }
@@ -86,6 +88,11 @@ public class Examen {
         } else if (tecla == 'd' && cursor[1] < columnas - 1) {
             cursor[1]++;
         }
+    }
+
+    /** Recibe mapa, cursor y material; reemplaza la casilla actual por ese material. */
+    static void colocarMaterial(char[][] mapa, int[] cursor, char material) {
+        mapa[cursor[0]][cursor[1]] = material;
     }
 
     static void limpiarPantalla() {
