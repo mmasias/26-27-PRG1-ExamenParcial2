@@ -14,11 +14,11 @@ public class Examen {
         boolean EstaModificando = true;
         int[][] mundo = new int[filas][columnas];
         do{
-            DibujarMundo();
+            DibujarMundo(filaCursor, columnaCursor, mosaicos, materiales, mundo, filas, columnas);
             MoverCursor(filaCursor,columnaCursor,filas,columnas);
             PedirMaterial(mundo, contadormaterial, filaCursor, columnaCursor);
         }while(EstaModificando);
-        DibujarMundo();
+        DibujarMundo(filaCursor, columnaCursor, mosaicos, materiales, mundo, filas, columnas);
     }
 
     static void limpiarPantalla() {
@@ -49,7 +49,7 @@ public class Examen {
         int MaterialElegido = sc.nextInt();
         System.out.println("Por que material quieres modificarlo 1. Suelo 2. Pared 3. Agua 4. Árbol");
         if (MaterialElegido <= 4 && MaterialElegido >= 1 && mundo[filaCursor][columnaCursor] == MaterialElegido){
-            ContadorMaterial[MaterialElegido]++;
+            contadormaterial[MaterialElegido]++;
             mundo[filaCursor][columnaCursor] = MaterialElegido;
         }else if (mundo[filaCursor][columnaCursor] == MaterialElegido){
             System.out.println("Material ya elegido en esta casilla");
@@ -57,7 +57,13 @@ public class Examen {
             System.out.println("opcion no valida");
         }
     }
-    static void DibujarMundo(int filacursor, int columnaCursor, String[] mosaicoos, String[] materiales){
-        
-    }
+    static void DibujarMundo(int filacursor, int columnaCursor, String[] mosaicos, String[] materiales, int[][] mundo, int filas, int columnas){
+        for(int i = 0; i < filas; i++){
+            for(int j = 0; i < columnas; j++){
+                System.out.print(mosaicos[mundo[i][j]]);
+            }
+            System.out.println();
+        }
+        System.out.print("Suelos: " + materiales[1] + " Paredes: " + materiales[2] + " Aguas: " + materiales[3] + " Arboles: " + materiales[4]);
+    
 }
