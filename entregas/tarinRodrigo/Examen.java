@@ -31,6 +31,7 @@ public class Examen {
 
             String orden = scanner.nextLine();
             materialSeleccionado = elegirMaterial(materialSeleccionado, orden);
+            colocarMaterial(mapa, posicionCursor, materialSeleccionado, orden);
             moverCursor(mapa, posicionCursor, orden);
 
             estaEditando = !orden.equalsIgnoreCase("q");
@@ -72,6 +73,12 @@ public class Examen {
             }
         }
         return nuevoMaterial;
+    }
+
+    private static void colocarMaterial(int[][] mapa, int[] posicionCursor, int materialSeleccionado, String orden) {
+        if (orden.equalsIgnoreCase("e")) {
+            mapa[posicionCursor[FILA]][posicionCursor[COLUMNA]] = materialSeleccionado;
+        }
     }
 
     private static void moverCursor(int[][] mapa, int[] posicionCursor, String orden) {
