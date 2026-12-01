@@ -265,6 +265,20 @@ public class Examen {
             }
         }
     }
+     static void mostrarResultado(int capturadas, int turno) {
+
+        if (capturadas == 5) {
+
+            System.out.println(
+                "Todas las gallinas capturadas en " +
+                turno + " turnos"
+            );
+
+        } else {
+
+            System.out.println("Partida abandonada");
+        }
+    }
 
 
 
