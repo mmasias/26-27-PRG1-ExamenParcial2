@@ -303,11 +303,34 @@ public class Examen {
                columna >= 0 &&
                columna < mundo[fila].length;
     }
-    
 
 
 
+ static boolean puedeMoverGallina(int[][] mundo,
+                                      int[][] gallinas,
+                                      int fila,
+                                      int columna,
+                                      int filaCampesino,
+                                      int columnaCampesino) {
 
+        if (!dentroDelMundo(mundo, fila, columna)) {
+
+            return false;
+        }
+
+        int terreno = mundo[fila][columna];
+         if (terreno == 1 || terreno == 2) {
+
+            return false;
+        }
+        if (fila == filaCampesino &&
+            columna == columnaCampesino) {
+
+            return false;
+        }
+        
+
+        
 
 
 
