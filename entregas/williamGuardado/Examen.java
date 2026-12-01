@@ -1,6 +1,22 @@
 import java.util.Scanner;
 
 public class Examen {
+
+    static final int FILA = 0;
+    static final int COLUMNA = 1;
+    static final int FILA_INICIAL = 20;
+    static final int COLUMNA_INICIAL = 40;
+    static final int ALTO_VISTA = 11;
+    static final int ANCHO_VISTA = 11;
+    static final int MITAD_ALTO_VISTA = ALTO_VISTA / 2;
+    static final int MITAD_ANCHO_VISTA = ANCHO_VISTA / 2;
+    static final int MAXIMO_CHINCHETAS = 20;
+    static final String CURSOR = "<o>";
+    static final String CHINCHETA = "(P)";
+    static final String FUERA_DEL_MUNDO = "   ";
+    static final String[] MOSAICOS = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
+
+
     public static void main(String[] args) {
 
         int[][] mundo = {
@@ -45,14 +61,6 @@ public class Examen {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         };
-
-        String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
-
-        int filaCursor = 20;
-        int columnaCursor = 40;
-
-        int altoVista = 11;
-        int anchoVista = 11;
 
     }
 
