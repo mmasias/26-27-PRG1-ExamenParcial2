@@ -151,6 +151,47 @@ public class Examen {
 
         return ' ';
     }
+     static int[] moverCampesino(int[][] mundo,
+                                int filaCampesino,
+                                int columnaCampesino,
+                                char tecla) {
+
+        int nuevaFila = filaCampesino;
+        int nuevaColumna = columnaCampesino;
+
+        switch (tecla) {
+
+            case 'W':
+                nuevaFila--;
+                break;
+
+            case 'S':
+                nuevaFila++;
+                break;
+
+            case 'A':
+                nuevaColumna--;
+                break;
+
+            case 'D':
+                nuevaColumna++;
+                break;
+        }
+
+        if (dentroDelMundo(mundo, nuevaFila, nuevaColumna)) {
+
+            int terreno = mundo[nuevaFila][nuevaColumna];
+            if (terreno == 0 || terreno == 4) {
+
+                filaCampesino = nuevaFila;
+                columnaCampesino = nuevaColumna;
+            }
+        }
+
+        return new int[] {filaCampesino, columnaCampesino};
+    }
+    
+
 
 
 
