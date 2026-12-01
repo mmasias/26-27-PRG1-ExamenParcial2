@@ -117,6 +117,11 @@ public class Examen {
         System.out.println("-".repeat(ANCHO_VISTA * CURSOR.length()));
     }
 
+    private static String pedirOpcion(Scanner scanner) {
+        System.out.print("WASD mover, P chincheta, N siguiente, Q salir -> ");
+        return scanner.nextLine();
+    }
+
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
