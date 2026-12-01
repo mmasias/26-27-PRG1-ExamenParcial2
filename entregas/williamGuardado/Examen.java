@@ -140,6 +140,26 @@ public class Examen {
         int nuevaColumna = posicionesChinchetas[COLUMNA];
     }
 
+    private static void moverCursor(int[][] mundo, int[] posicionCursor, String opcion) {
+        int nuevaFila = posicionCursor[FILA];
+        int nuevaColumna = posicionCursor[COLUMNA];
+
+        if (opcion.equalsIgnoreCase("w")) {
+            nuevaFila--;
+        } else if (opcion.equalsIgnoreCase("a")) {
+            nuevaColumna--;
+        } else if (opcion.equalsIgnoreCase("s")) {
+            nuevaFila++;
+        } else if (opcion.equalsIgnoreCase("d")) {
+            nuevaColumna++;
+        }
+
+        if (estaDentroDelMundo(mundo, nuevaFila, nuevaColumna)) {
+            posicionCursor[FILA] = nuevaFila;
+            posicionCursor[COLUMNA] = nuevaColumna;
+        }
+    }
+    
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
