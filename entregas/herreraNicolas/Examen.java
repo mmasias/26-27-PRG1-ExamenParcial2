@@ -56,10 +56,23 @@ public class Examen {
 
         boolean estaJugando = true;
 
-        while  
+        while (estaJugando) {
+            mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista);
+        }
 
+    }
 
+    
 
+    public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
+        for (int i = 0; i < mundo.length; i++) {
+            for (int j = 0; j < mundo[i].length; j++) {
+                int valor = mundo[i][j];
+                String mosaico = mosaicos[valor];
+                System.out.print(mosaico);
+            }
+            System.out.println();
+        }
     }
 
     static void limpiarPantalla() {
