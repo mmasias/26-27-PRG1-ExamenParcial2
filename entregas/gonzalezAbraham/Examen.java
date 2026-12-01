@@ -1,6 +1,12 @@
 import java.util.Scanner;
 
 public class Examen {
+    /**
+     * Prepara los datos e inicializa el mapa; en cada turno muestra el mapa y
+     * llama a colocarMaterial o moverCursor según la orden, hasta recibir q.
+     *
+     * @param args argumentos de inicio, no utilizados
+     */
     public static void main(String[] args) {
 
         String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
@@ -20,6 +26,9 @@ public class Examen {
         while (!orden.equals("q")) {
             mostrarMapa(mapa, caracteres, mosaicos, cursor[0], cursor[1]);
             System.out.println("Material: " + materiales[materialSeleccionado]);
+            if (mapa[cursor[0]][cursor[1]] == caracteres[2]) {
+                System.out.println("Splash! Te has mojado!");
+            }
             System.out.println("Mover: w/a/s/d | Material: 1-4 | Colocar: p | Salir: q");
             orden = entrada.nextLine();
             if (orden.length() > 0) {
@@ -35,7 +44,7 @@ public class Examen {
                 } else if (tecla == 'p') {
                     colocarMaterial(mapa, cursor, caracteres[materialSeleccionado]);
                 } else {
-                    moverCursor(tecla, cursor, filas, columnas);
+                    moverCursor(tecla, cursor, filas, columnas, mapa);
                 }
             }
         }
@@ -76,17 +85,26 @@ public class Examen {
         }
     }
 
-    /** Recibe tecla, cursor y límites; mueve una casilla sin salir del mapa. */
-    static void moverCursor(char tecla, int[] cursor, int filas, int columnas) {
-        if (tecla == 'w' && cursor[0] > 0) {
+    /** Mueve el cursor dentro de los límites y evita paredes y árboles. */
+    static void moverCursor(char tecla, int[] cursor, int filas, int columnas, char[][] mapa) {
+        if (tecla == 'w' && cursor[0] > 0
+                && !esSolido(mapa[cursor[0] - 1][cursor[1]])) {
             cursor[0]--;
-        } else if (tecla == 's' && cursor[0] < filas - 1) {
+        } else if (tecla == 's' && cursor[0] < filas - 1
+                && !esSolido(mapa[cursor[0] + 1][cursor[1]])) {
             cursor[0]++;
-        } else if (tecla == 'a' && cursor[1] > 0) {
+        } else if (tecla == 'a' && cursor[1] > 0
+                && !esSolido(mapa[cursor[0]][cursor[1] - 1])) {
             cursor[1]--;
-        } else if (tecla == 'd' && cursor[1] < columnas - 1) {
+        } else if (tecla == 'd' && cursor[1] < columnas - 1
+                && !esSolido(mapa[cursor[0]][cursor[1] + 1])) {
             cursor[1]++;
         }
+    }
+
+    /** Devuelve true si el material bloquea el movimiento. */
+    static boolean esSolido(char material) {
+        return material == '#' || material == 'Y';
     }
 
     /** Recibe mapa, cursor y material; reemplaza la casilla actual por ese material. */
