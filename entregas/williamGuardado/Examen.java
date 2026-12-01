@@ -12,12 +12,13 @@ public class Examen {
     static final int MITAD_ANCHO_VISTA = ANCHO_VISTA / 2;
     static final int MAXIMO_CHINCHETAS = 20;
     static final String CURSOR = "<o>";
-    static final String CHINCHETA = "(P)";
+    static final String CHINCHETA = "(P)";s
     static final String FUERA_DEL_MUNDO = "   ";
     static final String[] MOSAICOS = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
 
 
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
         int[][] mundo = {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -62,7 +63,11 @@ public class Examen {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         };
 
-    }
+        int[]posicionCursor = {FILA_INICIAL, COLUMNA_INICIAL};
+        int[][]posicionesChinchetas = new int[MAXIMO_CHINCHETAS][2];
+        int numeroChinchetas = 0;
+        int proximaChincheta = 0;
+        boolean estaUsando = true;
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
