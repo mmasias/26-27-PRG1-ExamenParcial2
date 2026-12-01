@@ -56,6 +56,7 @@ public class Examen {
 
         int[][] chinchetas = new int[5][2];
         int contadorChinchetas = 0;
+        int indiceSiguienteChincheta = 0;
 
         Scanner movimiento = new Scanner(System.in);
 
@@ -69,16 +70,31 @@ public class Examen {
             mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista, chinchetas,
                     contadorChinchetas);
             System.out.println();
-            System.out.println("Posicion: (" + filaCursor + ", " + columnaCursor + ")");
-            System.out.println("Chinchetas: " + contadorChinchetas + "/5");
+            System.out.println("Posicion: (" + filaCursor + ", " + columnaCursor + ") " + "· Chinchetas: " + contadorChinchetas + "/5");
             System.out.println("WASD mover · P chincheta · N siguiente · Q salir");
             String tecla = movimiento.nextLine().toUpperCase();
 
             if (tecla.equals("Q")) {
                 estaNavegando = false;
+            } else if (tecla.equals("N")) {
+                if (contadorChinchetas > 0) {
+                    if (indiceSiguienteChincheta >= contadorChinchetas) {
+                        indiceSiguienteChincheta = 0;
+                    }
+
+                    int[] posicionChincheta = siguienteChincheta(chinchetas, indiceSiguienteChincheta);
+                    filaCursor = posicionChincheta[0];
+                    columnaCursor = posicionChincheta[1];
+
+                    indiceSiguienteChincheta++;
+                    if (indiceSiguienteChincheta >= contadorChinchetas) {
+                        indiceSiguienteChincheta = 0;
+                    }
+                }
             } else if (tecla.equals("P")) {
                 contadorChinchetas = agregarEliminarChinchetas(chinchetas, contadorChinchetas, filaCursor,
                         columnaCursor);
+                indiceSiguienteChincheta = 0;
             } else {
                 int[] nuevaPosicion = movimientoCursor(mundo, tecla, filaCursor, columnaCursor);
                 filaCursor = nuevaPosicion[0];
@@ -92,8 +108,7 @@ public class Examen {
 
     // Mostrar el mundo en la consola
 
-    public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista,
-            int anchoVista, int[][] chinchetas, int contadorChinchetas) {
+    public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista, int anchoVista, int[][] chinchetas, int contadorChinchetas) {
         int filaInicio = filaCursor - altoVista / 2;
         int columnaInicio = columnaCursor - anchoVista / 2;
 
@@ -109,7 +124,7 @@ public class Examen {
                 if (fila == filaCursor && columna == columnaCursor) {
                     System.out.print("[X]");
                 } else if (hayChincheta) {
-                    System.out.print(mosaicos[4]);
+                    System.out.print("(P)");
                 } else {
                     int valor = mundo[fila][columna];
                     String mosaico = mosaicos[valor];
@@ -170,6 +185,12 @@ public class Examen {
         }
 
         return contadorChinchetas;
+    }
+
+    // Ir a la chincheta indicada por el indice
+
+    static int[] siguienteChincheta(int[][] chinchetas, int indiceChincheta) {
+        return new int[] { chinchetas[indiceChincheta][0], chinchetas[indiceChincheta][1] };
     }
 
     // Metodo para limpiar la pantalla de la consola
