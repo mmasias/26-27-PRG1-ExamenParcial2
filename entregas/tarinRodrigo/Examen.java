@@ -14,11 +14,24 @@ public class Examen {
     static final int FILA = 0;
     static final int COLUMNA = 1;
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
         int[][] mapa = new int[NUMERO_FILAS][NUMERO_COLUMNAS];
         int[] posicionCursor = {FILA_INICIAL, COLUMNA_INICIAL};
+        boolean estaEditando = true;
 
-        imprimirMapa(mapa, posicionCursor);
+        do {
+            limpiarPantalla();
+            imprimirMapa(mapa, posicionCursor);
+            imprimirInstrucciones();
+
+            String orden = scanner.nextLine();
+            moverCursor(mapa, posicionCursor, orden);
+
+            estaEditando = !orden.equalsIgnoreCase("q");
+        } while (estaEditando);
+
+        scanner.close();
     }
 
     private static void imprimirMapa(int[][] mapa, int[] posicionCursor) {
@@ -38,6 +51,35 @@ public class Examen {
         }
 
         System.out.println(borde);
+    }
+
+    private static void imprimirInstrucciones() {
+        System.out.println("WASD mover - 0-3 material - E poner - Q salir");
+        System.out.print("Acción: ");
+    }
+
+    private static void moverCursor(int[][] mapa, int[] posicionCursor, String orden) {
+        int nuevaFila = posicionCursor[FILA];
+        int nuevaColumna = posicionCursor[COLUMNA];
+
+        if (orden.equalsIgnoreCase("w")) {
+            nuevaFila--;
+        } else if (orden.equalsIgnoreCase("s")) {
+            nuevaFila++;
+        } else if (orden.equalsIgnoreCase("a")) {
+            nuevaColumna--;
+        } else if (orden.equalsIgnoreCase("d")) {
+            nuevaColumna++;
+        }
+
+        if (estaDentroDelMapa(mapa, nuevaFila, nuevaColumna)) {
+            posicionCursor[FILA] = nuevaFila;
+            posicionCursor[COLUMNA] = nuevaColumna;
+        }
+    }
+
+    private static boolean estaDentroDelMapa(int[][] mapa, int fila, int columna) {
+        return fila >= 0 && fila < mapa.length && columna >= 0 && columna < mapa[fila].length;
     }
 
     static void limpiarPantalla() {
