@@ -27,7 +27,16 @@ public class Examen {
 
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
 
-    }
+     Scanner teclado = new Scanner(System.in);
+
+        int turno = 0;
+        int capturadas = 0;
+        boolean abandonada = false;
+
+        
+        int[][] bocas = buscarBocas(mundo);
+        
+
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
