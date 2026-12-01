@@ -5,6 +5,7 @@ public class Examen {
 
         String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
         String[] materiales = { "suelo", "pared", "agua", "árbol" };
+        char[] caracteres = { '.', '#', '~', 'Y' };
 
         int filas = 15;
         int columnas = 30;
@@ -12,6 +13,17 @@ public class Examen {
         int filaCursor = 7;
         int columnaCursor = 15;
 
+        char[][] mapa = new char[filas][columnas];
+        inicializarMapa(mapa, caracteres[0]);
+    }
+
+    /** Recibe mapa y suelo; llena todas las casillas con ese carácter. */
+    static void inicializarMapa(char[][] mapa, char suelo) {
+        for (int fila = 0; fila < mapa.length; fila++) {
+            for (int columna = 0; columna < mapa[fila].length; columna++) {
+                mapa[fila][columna] = suelo;
+            }
+        }
     }
 
     static void limpiarPantalla() {
