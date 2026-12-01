@@ -4,6 +4,7 @@ public class Examen {
 
     static final String[] MOSAICOS = {" . ", "[#]", "~~~", "^Y^"};
     static final String[] MATERIALES = {"suelo", "pared", "agua", "árbol"};
+    static final String[] TECLAS_MATERIALES = {"0", "1", "2", "3"};
     static final String CURSOR = "<0>";
 
     static final int NUMERO_FILAS = 15;
@@ -59,14 +60,14 @@ public class Examen {
 
     private static void imprimirInstrucciones(int materialSeleccionado) {
         System.out.println("Material: " + MATERIALES[materialSeleccionado]);
-        System.out.println("WASD mover - 0-3 material - E poner - Q salir");
+        System.out.println("WASD mover - 0-" + (MATERIALES.length - 1) + " material - E poner - Q salir");
         System.out.print("Acción: ");
     }
 
     private static int elegirMaterial(int materialActual, String orden) {
         int nuevoMaterial = materialActual;
-        for (int indice = 0; indice <= MATERIALES.length; indice++) {
-            if (orden.equals(String.valueOf(indice))) {
+        for (int indice = 0; indice < TECLAS_MATERIALES.length; indice++) {
+            if (orden.equals(TECLAS_MATERIALES[indice])) {
                 nuevoMaterial = indice;
             }
         }
