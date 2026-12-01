@@ -159,6 +159,11 @@ public class Examen {
             posicionCursor[COLUMNA] = nuevaColumna;
         }
     }
+
+    private static boolean estaDentroDelMundo(int[][] mundo, int fila, int columna) {
+        return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[fila].length;
+    }
+
     
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
