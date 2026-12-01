@@ -209,6 +209,63 @@ public class Examen {
 
         return 0;
     }
+     static void moverGallinas(int[][] mundo,
+                              int[][] gallinas,
+                              int filaCampesino,
+                              int columnaCampesino,
+                              int[][] bocas) {
+
+        for (int i = 0; i < gallinas.length; i++) {
+            if (gallinas[i][0] != -1) {
+
+                int nuevaFila = gallinas[i][0];
+                int nuevaColumna = gallinas[i][1];
+
+                int direccion = (int) (Math.random() * 5);
+
+                switch (direccion) {
+
+                    case 0:
+                        nuevaFila--;
+                        break;
+
+                    case 1:
+                        nuevaFila++;
+                        break;
+
+                    case 2:
+                        nuevaColumna--;
+                        break;
+
+                    case 3:
+                        nuevaColumna++;
+                        break;
+
+                    case 4:
+                        break;
+                }
+
+                if (direccion != 4 &&
+                    puedeMoverGallina(
+                        mundo, gallinas,
+                        nuevaFila, nuevaColumna,
+                        filaCampesino, columnaCampesino
+                    )) {
+
+                    gallinas[i][0] = nuevaFila;
+                    gallinas[i][1] = nuevaColumna;
+                      if (mundo[nuevaFila][nuevaColumna] == 4) {
+
+                        usarTobogan(
+                            mundo, gallinas, i, bocas,
+                            filaCampesino, columnaCampesino
+                        );
+                    }
+                }
+            }
+        }
+    }
+
 
 
 
