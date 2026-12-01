@@ -1,19 +1,20 @@
 import java.util.Scanner;
 
 public class Examen {
+
+    static final String[] MOSAICOS = {" . ", "[#]", "~~~", "^Y^"};
+    static final String[] MATERIALES = {"suelo", "pared", "agua", "árbol"};
+    static final String CURSOR = "<0>";
+
+    static final int NUMERO_FILAS = 15;
+    static final int NUMERO_COLUMNAS = 30;
+    static final int FILA_INICIAL = 7;
+    static final int COLUMNA_INICIAL = 15;
+
+    static final int FILA = 0;
+    static final int COLUMNA = 1;
     public static void main(String[] args) {
 
-        final String[] MOSAICOS = {" . ", "[#]", "~~~", "^Y^"};
-        final String[] MATERIALES = {"suelo", "pared", "agua", "árbol"};
-        final String CURSOR = "<0>";
-
-        final int NUMERO_FILAS = 15;
-        final int NUMERO_COLUMNAS = 30;
-        final int FILA_INICIAL = 7;
-        final int COLUMNA_INICIAL = 15;
-
-        final int FILA = 0;
-        final int COLUMNA = 1;
         int[][] mapa = new int[NUMERO_FILAS][NUMERO_COLUMNAS];
         int[] posicionCursor = {FILA_INICIAL, COLUMNA_INICIAL};
 
