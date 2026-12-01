@@ -328,43 +328,83 @@ public class Examen {
 
             return false;
         }
-        
+         if (hayGallina(gallinas, fila, columna)) {
 
-        
+            return false;
+        }
 
+        return true;
+    }
 
+      static void usarTobogan(int[][] mundo,
+                            int[][] gallinas,
+                            int indiceGallina,
+                            int[][] bocas,
+                            int filaCampesino,
+                            int columnaCampesino) {
 
+        int fila = gallinas[indiceGallina][0];
+        int columna = gallinas[indiceGallina][1];
 
+        int filaSalida;
+        int columnaSalida;
+        if (fila == bocas[0][0] &&
+            columna == bocas[0][1]) {
 
+            filaSalida = bocas[1][0];
+            columnaSalida = bocas[1][1];
 
+        } else {
 
+            filaSalida = bocas[0][0];
+            columnaSalida = bocas[0][1];
+        }
 
+       
+        if (puedeMoverGallina(
+                mundo, gallinas,
+                filaSalida, columnaSalida,
+                filaCampesino, columnaCampesino
+            )) {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    static void limpiarPantalla() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
+            gallinas[indiceGallina][0] = filaSalida;
+            gallinas[indiceGallina][1] = columnaSalida;
+        }
     }
 }
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
