@@ -279,6 +279,22 @@ public class Examen {
             System.out.println("Partida abandonada");
         }
     }
+    static boolean hayGallina(int[][] gallinas,
+                               int fila,
+                               int columna) {
+
+        for (int i = 0; i < gallinas.length; i++) {
+
+            if (gallinas[i][0] == fila &&
+                gallinas[i][1] == columna) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+    
 
 
 
