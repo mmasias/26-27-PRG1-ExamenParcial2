@@ -35,7 +35,48 @@ public class Examen {
 
         
         int[][] bocas = buscarBocas(mundo);
-        
+          while (capturadas < gallinas.length && !abandonada) {
+
+            limpiarPantalla();
+
+            dibujarMundo(mundo, mosaicos, gallinas,
+                         filaCampesino, columnaCampesino);
+
+            mostrarEstado(turno, capturadas);
+
+            char tecla = leerTecla(teclado);
+
+            if (tecla == 'Q') {
+
+                abandonada = true;
+
+            } else {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     static void limpiarPantalla() {
