@@ -27,6 +27,7 @@ public class Examen {
         do {
             limpiarPantalla();
             imprimirMapa(mapa, posicionCursor);
+            imprimirContadorMateriales(mapa);
             imprimirInstrucciones(materialSeleccionado);
 
             String orden = scanner.nextLine();
@@ -55,7 +56,26 @@ public class Examen {
             }
             System.out.println();
         }
+        System.out.println("-".repeat(mapa[0].length * MOSAICOS[0].length()));
+    }
 
+    private static void imprimirContadorMateriales(int[][] mapa) {
+        int[] contadores = new int[MATERIALES.length];
+
+        for (int fila = 0; fila < mapa.length; fila++) {
+            for (int columna = 0; columna < mapa[fila].length; columna++) {
+                int codigoMaterial = mapa[fila][columna];
+                contadores[codigoMaterial]++;
+            }
+        }
+
+        for (int indice = 0; indice < MATERIALES.length; indice++) {
+            System.out.print(MATERIALES[indice] + ": " + contadores[indice]);
+            if (indice < MATERIALES.length - 1) {
+                System.out.print(" | ");
+            }
+        }
+        System.out.println();
     }
 
     private static void imprimirInstrucciones(int materialSeleccionado) {
