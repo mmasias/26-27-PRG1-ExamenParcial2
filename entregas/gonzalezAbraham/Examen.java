@@ -20,7 +20,7 @@ public class Examen {
         while (!orden.equals("q")) {
             mostrarMapa(mapa, caracteres, mosaicos, cursor[0], cursor[1]);
             System.out.println("Material: " + materiales[materialSeleccionado]);
-            System.out.println("Mover: w/a/s/d | Material: 1-4 | Salir: q");
+            System.out.println("Mover: w/a/s/d | Material: 1-4 | Colocar: p | Salir: q");
             orden = entrada.nextLine();
             if (orden.length() > 0) {
                 char tecla = orden.charAt(0);
@@ -58,19 +58,18 @@ public class Examen {
         limpiarPantalla();
         for (int fila = 0; fila < mapa.length; fila++) {
             for (int columna = 0; columna < mapa[fila].length; columna++) {
-                if (fila == filaCursor && columna == columnaCursor) {
-                    System.out.print(" @ ");
+                int indice = 0;
+                while (indice < caracteres.length
+                        && mapa[fila][columna] != caracteres[indice]) {
+                    indice++;
+                }
+                if (indice < mosaicos.length
+                        && fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("<" + caracteres[indice] + ">");
+                } else if (indice < mosaicos.length) {
+                    System.out.print(mosaicos[indice]);
                 } else {
-                    int indice = 0;
-                    while (indice < caracteres.length
-                            && mapa[fila][columna] != caracteres[indice]) {
-                        indice++;
-                    }
-                    if (indice < mosaicos.length) {
-                        System.out.print(mosaicos[indice]);
-                    } else {
-                        System.out.print(" ? ");
-                    }
+                    System.out.print(" ? ");
                 }
             }
             System.out.println();
