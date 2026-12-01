@@ -54,29 +54,88 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
+        Scanner entrada = new Scanner(System.in);
+
+        // Creando el bucle principal del juego e inicilizando la variable de control
+
         boolean estaJugando = true;
 
         while (estaJugando) {
+
+            limpiarPantalla();
             mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista);
+            System.out.print("Mover con WASD (Q para salir): ");
+            String tecla = entrada.nextLine().toUpperCase();
+
+            if (tecla.equals("Q")) {
+                estaJugando = false;
+            } else {
+                int[] nuevaPosicion = movimientoCursor(mundo, tecla, filaCursor, columnaCursor);
+                filaCursor = nuevaPosicion[0];
+                columnaCursor = nuevaPosicion[1];
+            }
+            
         }
 
+        entrada.close();
     }
 
-    
+    // Mostrar el mundo en la consola
 
     public static void mostrarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
-        for (int i = 0; i < mundo.length; i++) {
-            for (int j = 0; j < mundo[i].length; j++) {
-                int valor = mundo[i][j];
-                String mosaico = mosaicos[valor];
-                System.out.print(mosaico);
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("[X]");
+                } else {
+                    int valor = mundo[fila][columna];
+                    String mosaico = mosaicos[valor];
+                    System.out.print(mosaico);
+                }
             }
             System.out.println();
         }
     }
 
+    // Mover el cursor en el mundo
+
+    static int[] movimientoCursor(int[][] mundo, String tecla, int filaCursor, int columnaCursor) {
+        int nuevaFila = filaCursor;
+        int nuevaColumna = columnaCursor;
+
+        if (tecla.equals("W")) {
+            nuevaFila--;
+        } else if (tecla.equals("S")) {
+            nuevaFila++;
+        } else if (tecla.equals("A")) {
+            nuevaColumna--;
+        } else if (tecla.equals("D")) {
+            nuevaColumna++;
+        }
+
+        if (verificacionMovimiento(mundo, nuevaFila, nuevaColumna)) {
+            filaCursor = nuevaFila;
+            columnaCursor = nuevaColumna;
+        }
+
+        return new int[] { filaCursor, columnaCursor };
+    }
+
+    static boolean verificacionMovimiento(int[][] mundo, int fila, int columna) {
+        if (fila < 0 || fila >= mundo.length || columna < 0 || columna >= mundo[fila].length) {
+            return false;
+        }
+
+        if (mundo[fila][columna] == 0 || mundo[fila][columna] == 5) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     static void limpiarPantalla() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 }
