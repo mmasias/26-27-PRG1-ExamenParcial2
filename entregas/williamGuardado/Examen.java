@@ -90,7 +90,32 @@ public class Examen {
 
         scanner.close();
     }
-        
+    
+    private static void dibujarVista(int[][] mundo, int[] posicionCursor, int[][] posicionesChinchetas, int numeroChinchetas) {
+        limpiarPantalla();
+        int primeraFila = posicionCursor[FILA] - MITAD_ALTO_VISTA;
+        int primeraColumna = posicionCursor[COLUMNA] - MITAD_ANCHO_VISTA;
+
+        for (int fila = primeraFila; fila < primeraFila + ALTO_VISTA; fila++) {
+            for (int columna = primeraColumna; columna < primeraColumna + ANCHO_VISTA; columna++) {
+                boolean estaDentro = estaDentroDelMundo(mundo, fila, columna);
+                boolean hayCursor = fila == posicionCursor[FILA] && columna == posicionCursor[COLUMNA];
+                boolean hayChincheta = estaDentro && hayChinchetaEn(posicionesChinchetas, numeroChinchetas, fila, columna);
+
+                String queImprimir = FUERA_DEL_MUNDO;
+                if (hayCursor) {
+                    queImprimir = CURSOR;
+                } else if (hayChincheta) {
+                    queImprimir = CHINCHETA;
+                } else if (estaDentro) {
+                    queImprimir = MOSAICOS[mundo[fila][columna]];
+                }
+                System.out.print(queImprimir);
+            }
+            System.out.println();
+        }
+        System.out.println("-".repeat(ANCHO_VISTA * CURSOR.length()));
+    }
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
