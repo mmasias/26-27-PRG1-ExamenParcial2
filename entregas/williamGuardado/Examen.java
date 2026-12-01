@@ -69,6 +69,29 @@ public class Examen {
         int proximaChincheta = 0;
         boolean estaUsando = true;
 
+        do {
+            dibujarVista(mundo, posicionCursor, posicionesChinchetas, numeroChinchetas)
+            String opcionDelUsuario = pedirOpcion(scanner);
+
+            if (opcionDelUsuario.equalsIgnoreCase("p")) {
+                numeroChinchetas = ponerChincheta(posicionesChinchetas, numeroChinchetas, posicionCursor);
+            } else if (opcionDelUsuario.equalsIgnoreCase("n")) {
+                boolean hayChinchetas = numeroChinchetas > 0;
+                if (hayChinchetas) {
+                    irAChincheta(posicionCursor, posicionesChinchetas[proximaChincheta]);
+                    proximaChincheta = (proximaChincheta + 1) % numeroChinchetas;
+                }
+            } else {
+                moverCursor(mundo, posicionCursor, opcionDelUsuario);
+            }
+
+            estaUsando = !opcionDelUsuario.equalsIgnoreCase("q");
+        } while (estaUsando);
+
+        scanner.close();
+    }
+        
+
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
