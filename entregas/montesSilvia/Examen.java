@@ -130,6 +130,13 @@ public class Examen {
             System.out.println();
         }
     }
+     static void mostrarEstado(int turno, int capturadas) {
+
+        System.out.println(
+            "Turno " + turno +
+            " | Gallinas capturadas: " + capturadas + "/5"
+        );
+    }
 
 
 
