@@ -75,7 +75,29 @@ public class Examen {
 
         teclado.close();
     }
+     static int[][] buscarBocas(int[][] mundo) {
+
+        int[][] bocas = new int[2][2];
+        int contador = 0;
+
+        for (int i = 0; i < mundo.length; i++) {
+
+            for (int j = 0; j < mundo[i].length; j++) {
+
+                if (mundo[i][j] == 4) {
+
+                    bocas[contador][0] = i;
+                    bocas[contador][1] = j;
+
+                    contador++;
+                }
+            }
+        }
+
+        return bocas;
+    }
     
+
 
 
 
