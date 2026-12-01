@@ -1,10 +1,10 @@
-# Programación I - Segundo examen parcial [26][27]
+# Programación I - Segundo examen parcial [06][07]
 
 ## Preparación
 
-1. Forkear y clonar el repositorio.
-2. Seguir las convenciones de entrega: carpeta `apellidoNombre` dentro de la carpeta `entregas`.
-3. Dentro de ella, un `README.md` cuya primera línea sea `problema: gallinas`, `problema: chinchetas`, `problema: constructor` o `problema: notas`.
+0. Forkear y clonar el repositorio.
+0. Seguir las convenciones de entrega: carpeta `apellidoNombre` dentro de la carpeta `entregas`.
+0. Dentro de ella, un `README.md` cuya primera línea sea `problema: gallinas`, `problema: chinchetas`, `problema: constructor` o `problema: notas`.
 4. Copien en su carpeta el `Examen.java` de su problema, que está en `esqueletos/`.
 
 ## Reglas
