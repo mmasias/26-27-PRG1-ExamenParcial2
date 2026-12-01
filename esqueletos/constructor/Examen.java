@@ -12,7 +12,6 @@ public class Examen {
         int columnaCursor = 15;
         boolean EstaModificando = true;
         int[][] mundo = new int[filas][columnas];
-        System.out.println("A");
         do{
             DibujarMundo(filaCursor, columnaCursor, mosaicos, materiales, mundo, filas, columnas);
             MoverCursor(filaCursor,columnaCursor,filas,columnas);
