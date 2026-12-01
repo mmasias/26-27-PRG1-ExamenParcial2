@@ -138,6 +138,20 @@ public class Examen {
         );
     }
 
+    static char leerTecla(Scanner teclado) {
+
+        System.out.print("WASD (Q para salir) > ");
+
+        String entrada = teclado.nextLine().toUpperCase();
+
+        if (entrada.length() == 1) {
+
+            return entrada.charAt(0);
+        }
+
+        return ' ';
+    }
+
 
 
 
