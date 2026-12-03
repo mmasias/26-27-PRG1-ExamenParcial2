@@ -70,7 +70,7 @@ public class Examen {
             mostrarMundo(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista, chinchetas,
                     contadorChinchetas);
             System.out.println();
-            System.out.println("Posicion: (" + filaCursor + ", " + columnaCursor + ") " + "· Chinchetas: " + contadorChinchetas + "/5");
+            System.out.println("Posicion: (" + filaCursor + ", " + columnaCursor + ") " + "· Chinchetas: " + contadorChinchetas + "/5" + " · Chinchetas fuera de vista: " + contadorChinchetasFueraDeVista(chinchetas, contadorChinchetas, filaCursor, columnaCursor, altoVista, anchoVista));
             System.out.println("WASD mover · P chincheta · N siguiente · Q salir");
             String tecla = movimiento.nextLine().toUpperCase();
 
@@ -193,10 +193,32 @@ public class Examen {
         return new int[] { chinchetas[indiceChincheta][0], chinchetas[indiceChincheta][1] };
     }
 
+    // Contar las chinchetas que estan fuera del viewport
+
+    static int contadorChinchetasFueraDeVista(int[][] chinchetas, int contadorChinchetas, int filaCursor,
+            int columnaCursor, int altoVista, int anchoVista) {
+        int filaInicio = filaCursor - altoVista / 2;
+        int columnaInicio = columnaCursor - anchoVista / 2;
+        int contadorFueraDeVista = 0;
+
+        for (int i = 0; i < contadorChinchetas; i++) {
+            int filaChincheta = chinchetas[i][0];
+            int columnaChincheta = chinchetas[i][1];
+            boolean estaFueraDeVista = filaChincheta < filaInicio || filaChincheta >= filaInicio + altoVista
+                    || columnaChincheta < columnaInicio || columnaChincheta >= columnaInicio + anchoVista;
+
+            if (estaFueraDeVista) {
+                contadorFueraDeVista++;
+            }
+        }
+
+        return contadorFueraDeVista;
+    }
+
     // Metodo para limpiar la pantalla de la consola
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
-    }
+    } 
 }
